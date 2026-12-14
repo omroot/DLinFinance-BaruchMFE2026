@@ -139,3 +139,6 @@ homeworks/week*/hw*_assignment_solution*.ipynb
 **/legacy/
 lightning_logs/
 darts_logs/
+
+# Local legacy diffusion experiments (large checkpoints)
+src/notebooks/diffusion/legacy/
