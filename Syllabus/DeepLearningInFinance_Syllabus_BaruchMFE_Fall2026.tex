@@ -32,8 +32,8 @@ prediction as the finance-facing instance of the overparameterization story. It
 then turns to Transformers, foundation models for tabular data, and deep factor
 models, where the cross-section of returns is treated as a latent factor problem
 and autoencoders, instrumented PCA, and variational methods are brought to bear
-on it. The remainder of the course covers GANs, Neural ODEs and neural
-point processes, and Diffusion Models. Throughout, each architecture is paired
+on it. The remainder of the course covers GANs, Diffusion Models, and Graph
+Neural Networks. Throughout, each architecture is paired
 with the asset pricing literature that uses it.
 
 \section*{Evaluation}
@@ -209,32 +209,7 @@ Chris Bishop, Hugh Bishop (2023) \href{https://www.bishopbook.com/}{\textcolor{r
   \end{itemize}
 
 %% ---------------------------------------------------------------- Lecture 6
-\item \textbf{Lecture 6: Neural Ordinary Differential Equations (NODE) and Neural Point Processes for Financial Time Series}
-  \begin{itemize}
-    \item \textbf{Scope:} This lecture introduces Neural ODEs and its formulation and
-      how they extend the concept of ResNets to continuous layers. It also provides
-      and explanation of the architecture and implementation of NODEs in practice,
-      and illustrates its application to financial time series forecasting. The
-      second half extends the continuous-time latent state to event data: the
-      \textit{neural Hawkes process} replaces the fixed exponential kernel of a
-      classical Hawkes process with a continuous-time LSTM, and neural jump SDEs
-      place the same idea directly on top of the Neural ODE machinery. We apply the
-      resulting conditional intensity to a hazard problem in quantitative finance,
-      modeling the arrival intensity of credit events and of self-exciting order flow.
-    \item \textbf{Readings:}
-      \begin{itemize}
-        \item Chapter 1 and 2 from the PhD dissertatin of Patrick Kidger, \href{https://arxiv.org/pdf/2202.02435}{\textcolor{red}{On Neural Differential Equations}}, 2022.
-        \item Ricky T.Q. Chen, Yulia Rubanova, Jesse Bettencourt, David Duvenaud, (2018) \href{https://proceedings.neurips.cc/paper_files/paper/2018/file/69386f6bb1dfed68692a24c8686939b9-Paper.pdf}{\textcolor{red}{Neural Ordinary Differential Equations}}, NIPS
-        \item Jingsui Li; Wei Zhu; Zhang Chen; Chao Pei (2023) \href{https://ieeexplore.ieee.org/document/10364112/authors\#authors}{\textcolor{red}{Financial Time Series Prediction via Neural Ordinary Differential Equations Approach}} International Annual Conference on Complex Systems and Intelligent Science
-        \item Hongyuan Mei, Jason Eisner (2017) \href{https://arxiv.org/pdf/1612.09328}{\textcolor{red}{The Neural Hawkes Process: A Neurally Self-Modulating Multivariate Point Process}}, NIPS
-        \item Junteng Jia, Austin R. Benson (2019) \href{https://arxiv.org/pdf/1905.10403}{\textcolor{red}{Neural Jump Stochastic Differential Equations}}, NeurIPS
-        \item Emmanuel Bacry, Iacopo Mastromatteo, Jean-Francois Muzy (2015) \href{https://arxiv.org/pdf/1502.04592}{\textcolor{red}{Hawkes processes in finance}}, Market Microstructure and Liquidity, 1(1).
-        \item Justin Sirignano, Apaar Sadhwani, Kay Giesecke (2021) \href{https://arxiv.org/pdf/1607.02470}{\textcolor{red}{Deep Learning for Mortgage Risk}}, Journal of Financial Econometrics, 19(2), 313--368.
-      \end{itemize}
-  \end{itemize}
-
-%% ---------------------------------------------------------------- Lecture 7
-\item \textbf{Lecture 7: Generative diffusion Modeling for Financial Synthetic Data}
+\item \textbf{Lecture 6: Generative diffusion Modeling for Financial Synthetic Data}
   \begin{itemize}
     \item \textbf{Scope:} This lecture introduces the generative diffusion models,
       provides and overview of its primary components and typical architecture, and
@@ -250,23 +225,61 @@ Chris Bishop, Hugh Bishop (2023) \href{https://www.bishopbook.com/}{\textcolor{r
       \end{itemize}
   \end{itemize}
 
+%% ---------------------------------------------------------------- Lecture 7
+\item \textbf{Lecture 7: Graph Neural Networks for Financial Data}
+  \begin{itemize}
+    \item \textbf{Scope:} This lecture starts from the observation that asset
+      returns are not IID: assets are linked through sectors, supply chains and
+      common exposures, and a graph is the natural way to encode those links. We
+      introduce machine learning on graphs (node, edge and graph-level tasks,
+      adjacency matrices and permutation symmetry), derive neural message passing
+      as the generalization of convolutions to graphs (aggregate and update
+      steps, graph convolutional networks), and extend it to general graph
+      networks with graph attention, edge and graph embeddings, and the depth
+      and regularization issues of deep GNNs. The lecture closes with synthetic
+      regression and classification illustrations and an application to
+      emerging-market equity indices, where the graph is built from return
+      correlations and evaluated walk-forward.
+    \item \textbf{Readings:}
+      \begin{itemize}
+        \item Chapter 13, Graph Neural Networks, from the primary textbook.
+        \item Franco Scarselli; Marco Gori; Ah Chung Tsoi; Markus Hagenbuchner; Gabriele Monfardini (2009), \href{https://ieeexplore.ieee.org/document/4700287}{\textcolor{red}{The Graph Neural Network Model}} IEEE Transactions on Neural Networks
+        \item Justin Gilmer et al. (2017) \href{https://arxiv.org/abs/1704.01212}{\textcolor{red}{Neural Message Passing for Quantum Chemistry}}, ICML
+        \item Thomas N. Kipf, Max Welling (2017) \href{https://arxiv.org/abs/1609.02907}{\textcolor{red}{Semi-Supervised Classification with Graph Convolutional Networks}}, ICLR
+        \item Petar Veli\v{c}kovi\'c et al. (2018) \href{https://arxiv.org/abs/1710.10903}{\textcolor{red}{Graph Attention Networks}}, ICLR
+        \item Peter W. Battaglia et al. (2018) \href{https://arxiv.org/abs/1806.01261}{\textcolor{red}{Relational Inductive Biases, Deep Learning, and Graph Networks}}
+        \item Benjamin Sanchez-Lengeling, Emily Reif, Adam Pearce, Alexander B. Wiltschko (2021) \href{https://distill.pub/2021/gnn-intro/}{\textcolor{red}{A Gentle Introduction to Graph Neural Networks}}, Distill
+        \item Gregoire Pacreau, Edmond Lezmi, Jiali Xu, (2022) \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3976168}{\textcolor{red}{Graph Neural Networks for Asset Management}}
+      \end{itemize}
+  \end{itemize}
+
 %% ================================================================
-%% Lecture 8: Graph Neural Networks for Financial Data -- DROPPED.
-%% Cut for Fall 2026: the course is capped at seven sessions.
+%% Neural ODEs and Neural Point Processes -- DROPPED for Fall 2026,
+%% replaced by Graph Neural Networks (taught as Lecture 7).
 %% Kept commented out below so it can be restored if a slot opens.
 %% ================================================================
-% %% ---------------------------------------------------------------- Lecture 8
-% \item \textbf{Lecture 8: Graph Neural Networks for Financial Data}
+% %% ---------------------------------------------------------------- Lecture 6
+% \item \textbf{Lecture 6: Neural Ordinary Differential Equations (NODE) and Neural Point Processes for Financial Time Series}
 %   \begin{itemize}
-%     \item \textbf{Scope:} This lecture will introduce Graph Neural Networks (GNNs) and
-%       explain GNN architecture as well as graph embeddings. It will also illustrate
-%       how can GNN be potentially leveraged to model interconnected assets or networks
-%       of trading relationships.
+%     \item \textbf{Scope:} This lecture introduces Neural ODEs and its formulation and
+%       how they extend the concept of ResNets to continuous layers. It also provides
+%       and explanation of the architecture and implementation of NODEs in practice,
+%       and illustrates its application to financial time series forecasting. The
+%       second half extends the continuous-time latent state to event data: the
+%       \textit{neural Hawkes process} replaces the fixed exponential kernel of a
+%       classical Hawkes process with a continuous-time LSTM, and neural jump SDEs
+%       place the same idea directly on top of the Neural ODE machinery. We apply the
+%       resulting conditional intensity to a hazard problem in quantitative finance,
+%       modeling the arrival intensity of credit events and of self-exciting order flow.
 %     \item \textbf{Readings:}
 %       \begin{itemize}
-%         \item Chapter 13, Graph Neural Networks, from the primary textbook.
-%         \item Franco Scarselli; Marco Gori; Ah Chung Tsoi; Markus Hagenbuchner; Gabriele Monfardini (2009), \href{https://ieeexplore.ieee.org/document/4700287}{\textcolor{red}{The Graph Neural Network Model}} IEEE Transactions on Neural Networks
-%         \item Gregoire Pacreau, Edmond Lezmi, Jiali Xu, (2022) \href{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3976168}{\textcolor{red}{Graph Neural Networks for Asset Management}}
+%         \item Chapter 1 and 2 from the PhD dissertatin of Patrick Kidger, \href{https://arxiv.org/pdf/2202.02435}{\textcolor{red}{On Neural Differential Equations}}, 2022.
+%         \item Ricky T.Q. Chen, Yulia Rubanova, Jesse Bettencourt, David Duvenaud, (2018) \href{https://proceedings.neurips.cc/paper_files/paper/2018/file/69386f6bb1dfed68692a24c8686939b9-Paper.pdf}{\textcolor{red}{Neural Ordinary Differential Equations}}, NIPS
+%         \item Jingsui Li; Wei Zhu; Zhang Chen; Chao Pei (2023) \href{https://ieeexplore.ieee.org/document/10364112/authors\#authors}{\textcolor{red}{Financial Time Series Prediction via Neural Ordinary Differential Equations Approach}} International Annual Conference on Complex Systems and Intelligent Science
+%         \item Hongyuan Mei, Jason Eisner (2017) \href{https://arxiv.org/pdf/1612.09328}{\textcolor{red}{The Neural Hawkes Process: A Neurally Self-Modulating Multivariate Point Process}}, NIPS
+%         \item Junteng Jia, Austin R. Benson (2019) \href{https://arxiv.org/pdf/1905.10403}{\textcolor{red}{Neural Jump Stochastic Differential Equations}}, NeurIPS
+%         \item Emmanuel Bacry, Iacopo Mastromatteo, Jean-Francois Muzy (2015) \href{https://arxiv.org/pdf/1502.04592}{\textcolor{red}{Hawkes processes in finance}}, Market Microstructure and Liquidity, 1(1).
+%         \item Justin Sirignano, Apaar Sadhwani, Kay Giesecke (2021) \href{https://arxiv.org/pdf/1607.02470}{\textcolor{red}{Deep Learning for Mortgage Risk}}, Journal of Financial Econometrics, 19(2), 313--368.
 %       \end{itemize}
 %   \end{itemize}
 \end{itemize}
