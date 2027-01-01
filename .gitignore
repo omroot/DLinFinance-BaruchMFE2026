@@ -142,3 +142,9 @@ darts_logs/
 
 # Local legacy diffusion experiments (large checkpoints)
 src/notebooks/diffusion/legacy/
+
+# Homework archive (old drafts, dropped Neural ODE homework)
+homeworks/_archive/
+
+# Grading: gradebook exports, class list, student submissions (private)
+grading/
